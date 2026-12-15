@@ -5,7 +5,7 @@ import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
@@ -15,10 +15,7 @@ import kotlinx.coroutines.tasks.await
 object GoogleAuth {
     /** Cihazdaki Google hesabı seçici açılır; seçilen hesapla Firebase'e giriş yapılır. */
     suspend fun signIn(ctx: Context): Result<FirebaseUser> = runCatching {
-        val opt = GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(ctx.getString(R.string.default_web_client_id))
-            .build()
+        val opt = GetSignInWithGoogleOption.Builder(ctx.getString(R.string.default_web_client_id)).build()
         val req = GetCredentialRequest.Builder().addCredentialOption(opt).build()
         val cred = CredentialManager.create(ctx).getCredential(ctx, req).credential
         val c = cred as? CustomCredential
