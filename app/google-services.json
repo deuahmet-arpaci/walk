@@ -13,7 +13,12 @@
           "package_name": "com.yuruyus.rota"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "386429393054-8u65pd05jc10n8k06cbh8m03m9uurg5f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCQMINcWguDRxwpGIV-G2Ssj1fhruZ9mu0"
@@ -21,7 +26,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "386429393054-8u65pd05jc10n8k06cbh8m03m9uurg5f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
